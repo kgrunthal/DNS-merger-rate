@@ -80,10 +80,10 @@ pulsar_dict = {
 
 
 
-surveys = ['PALFA_one_v_older', 'PHSURV', 'HTRU_low_1757', '1534_survey', 'PMSURV', 'GBNCC', "MMGPS-L"]
+surveys = ['PALFA', 'PHSURV', 'HTRU_low_1757', '1534_survey', 'PMSURV', 'GBNCC', "MMGPS-L"]
 
-surveys_det = ['PALFA_one_v_older', 'PHSURV', 'HTRU_low_1757', '1534_survey', 'PMSURV', 'GBNCC', 'MMGPS-L',
-               'GPPS_a', 'GPPS_b', 'GPPS_c', 'GPPS_d1', 'GPPS_d2', 'GPPS_d3']
+surveys_det = ['PALFA', 'PHSURV', 'HTRU_low_1757', '1534_survey', 'PMSURV', 'GBNCC', 'MMGPS-L',
+               'GPPS_a', 'GPPS_b', 'GPPS_c']
 
 pops = np.arange(10, 2000, 100) #set back lower limit to 10
 runs_of_pop = 100

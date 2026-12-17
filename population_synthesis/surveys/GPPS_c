@@ -1,5 +1,5 @@
 ################################################################################
-# model of FAST GPPS survey
+# model of FAST GPPS survey: outer disk strip (status up to 2023-09-01)
 ################################################################################
   1.0  ! survey degradation factor
   16  ! antenna gain (K/Jy)
@@ -11,13 +11,13 @@
   0.24414  ! channel bandwidth (MHz)
   2    ! number of polarizations
   3.  ! full-width half maximum (arcmin)
-  0.   ! minimum RA (deg)
-  360. ! maximum RA (deg)
- -3.0  ! minimum DEC (deg)
-  54.3  ! maximum DEC (deg)
-  45.0  ! minimum Galactic longitude (deg)
-  60.0  ! maximum Galactic longitude (deg)
-  0.   ! minimum abs(Galactic latitude) (deg)
-  3.  ! maximum abs(Galactic latitude) (deg)
-  0.85  ! fractional survey coverage (0-1)
+  59.0  ! minimum RA (deg)
+  94.0  ! maximum RA (deg)
+  19.5  ! minimum DEC (deg)
+  53.5  ! maximum DEC (deg)
+  150.0  ! minimum Galactic longitude (deg)
+  190.0  ! maximum Galactic longitude (deg)
+  0.0  ! minimum abs(Galactic latitude) (deg)
+  1.5  ! maximum abs(Galactic latitude) (deg)
+  0.57  ! fractional survey coverage (0-1)
   10.  ! signal-to-noise ratio

@@ -1,0 +1,26 @@
+###############################################################################
+# PALFA survey, outer Galaxy, Mock spectrometer data
+# Parameters: Parent et al. 2022 (arXiv:2108.02320v3), except where noted
+# Gain: 7-beam mean of 9 K/Jy (central) and 6 x 0.79*9 K/Jy (outer)
+# Degradation factor and S/N limit: not from the paper
+###############################################################################
+  1.1   ! survey degradation factor
+  7.4   ! antenna gain (K/Jy)
+  180.   ! integration time (s)
+  0.064 ! sampling time (ms)
+  30.   ! system temperature (K)
+  1375.5 ! centre frequency (MHz)
+  300   ! bandwidth (MHz)
+  0.336 ! channel bandwidth (MHz)
+  2     ! number of polarizations
+  3.6   ! full-width half maximum (arcmin)
+  0.    ! minimum RA (deg)
+  360.  ! maximum RA (deg)
+  0.    ! minimum DEC (deg)
+  38.   ! maximum DEC (deg)
+  168.   ! minimum Galactic longitude (deg)
+  214.   ! maximum Galactic longitude (deg)
+  0.    ! minimum abs(Galactic latitude) (deg)
+  5.    ! maximum abs(Galactic latitude) (deg)
+  0.23  ! fractional survey coverage (0-1)
+  11.3  ! minimum signal-to-noise ratio

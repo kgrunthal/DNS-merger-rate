@@ -119,7 +119,7 @@ def random_beam_dimensions():
         major_y_rand=rand()*65
         major_y=skewed_gaussian(major_x_rand,9.004263903263585,30.185883926792673,35.92039069270681,4.221258645066683)
         if major_y_rand<major_y:
-            major=major_y_rand
+            major=major_x_rand
             got_major=True
 
     got_minor=False
@@ -129,7 +129,7 @@ def random_beam_dimensions():
         minor_y_rand=rand()*252
         minor_y=bimodal_skewed_gaussian(minor_x_rand,1.5813541343296091,23.19434345354499,131.6197129070408,8.523764790070745,1.3592721993829742,26.502940358203706,91.68825508633608,5.631889059801915)
         if minor_y_rand<minor_y:
-            minor=minor_y_rand
+            minor=minor_x_rand
             got_minor=True
 
     return major,minor #arcsec
@@ -143,7 +143,7 @@ def random_tiling_dimensions():
         tiling_y_rand=rand()*108
         tiling_y=bimodal_gaussian(tiling_x_rand,0.8982772232058504,12.5459929791275,80.58422913080236,2.263747678383036,12.760781687193873,27.395069356103154)
         if tiling_y_rand<tiling_y:
-            tiling=tiling_y_rand
+            tiling=tiling_x_rand
             got_tiling=True
 
     return tiling #arcmin
@@ -213,21 +213,21 @@ def run(pop,
             #Right now this is very ad-hoc and manual. Optimization possible, maybe not worth right now.
             
             deg_fac_dict = {
-                "B1534+12":    {'PALFA_one_v_older': 0.9999, 'PHSURV': 0.9999, 'HTRU_low_1757': 0.9994, '1534_survey': 0.9999, 'PMSURV': 0.7759, 'GBNCC': 0.9999, 'MMGPS-L': 0.9995, 'GPPS': 0.9999 },
-                "B1913+16":    {'PALFA_one_v_older': 0.9953, 'PHSURV': 0.9956, 'HTRU_low_1757': 0.9569, '1534_survey': 0.9999, 'PMSURV': 0.7915, 'GBNCC': 0.9999, 'MMGPS-L': 0.9936, 'GPPS': 0.9996 },
-                "J0509+3801":  {'PALFA_one_v_older': 0.9999, 'PHSURV': 0.9999, 'HTRU_low_1757': 0.9983, '1534_survey': 0.9999, 'PMSURV': 0.8678, 'GBNCC': 0.9999, 'MMGPS-L': 0.9983, 'GPPS': 0.9997 },
-                "J0653+0443":  {'PALFA_one_v_older': 0.9999, 'PHSURV': 0.9999, 'HTRU_low_1757': 0.9999, '1534_survey': 0.9999, 'PMSURV': 0.9995, 'GBNCC': 0.9999, 'MMGPS-L': 0.9999, 'GPPS': 0.9999 },
-                "J0737-3039A": {'PALFA_one_v_older': 0.9910, 'PHSURV': 0.9916, 'HTRU_low_1757': 0.8371, '1534_survey': 0.9999, 'PMSURV': 0.2991, 'GBNCC': 0.9999, 'MMGPS-L': 0.8371, 'GPPS': 0.9825 },
+                "B1534+12":    {'PALFA': 0.9999, 'PHSURV': 0.9999, 'HTRU_low_1757': 0.9999, '1534_survey': 0.9999, 'PMSURV': 0.7757, 'GBNCC': 0.9999, 'MMGPS-L': 0.9984, 'GPPS': 0.9999},  # CHANGED: HTRU_low_1757 0.9994→0.9999; PMSURV 0.7759→0.7757; MMGPS-L 0.9995→0.9984
+                "B1913+16":    {'PALFA': 0.9998, 'PHSURV': 0.9998, 'HTRU_low_1757': 0.9992, '1534_survey': 0.9999, 'PMSURV': 0.7915, 'GBNCC': 0.9999, 'MMGPS-L': 0.9828, 'GPPS': 0.9996},  # CHANGED: PALFA 0.9953→0.9998; PHSURV 0.9956→0.9998; HTRU_low_1757 0.9569→0.9992; MMGPS-L 0.9936→0.9828
+                "J0509+3801":  {'PALFA': 0.9998, 'PHSURV': 0.9998, 'HTRU_low_1757': 0.9994, '1534_survey': 0.9999, 'PMSURV': 0.7653, 'GBNCC': 0.9999, 'MMGPS-L': 0.9904, 'GPPS': 0.9997},  # CHANGED: PALFA 0.9999→0.9998; PHSURV 0.9999→0.9998; HTRU_low_1757 0.9983→0.9994; PMSURV 0.8678→0.7653; MMGPS-L 0.9983→0.9904
+                "J0653+0443":  {'PALFA': 0.9999, 'PHSURV': 0.9999, 'HTRU_low_1757': 0.9999, '1534_survey': 0.9999, 'PMSURV': 0.9991, 'GBNCC': 0.9999, 'MMGPS-L': 0.9998, 'GPPS': 0.9999},  # CHANGED: PMSURV 0.9995→0.9991; MMGPS-L 0.9999→0.9998
+                "J0737-3039A": {'PALFA': 0.9910, 'PHSURV': 0.9916, 'HTRU_low_1757': 0.9682, '1534_survey': 0.9999, 'PMSURV': 0.2991, 'GBNCC': 0.9999, 'MMGPS-L': 0.7436, 'GPPS': 0.9825},  # CHANGED: HTRU_low_1757 0.8371→0.9682; MMGPS-L 0.8371→0.7436
                 "J0737-3039B": {},
-                "J1208-5936":  {'PALFA_one_v_older': 0.9999, 'PHSURV': 0.9999, 'HTRU_low_1757': 0.9998, '1534_survey': 0.9999, 'PMSURV': 0.8509, 'GBNCC': 0.9999, 'MMGPS-L': 0.9999, 'GPPS': 0.9999 },
-                "J1756-2251":  {'PALFA_one_v_older': 0.9999, 'PHSURV': 0.9999, 'HTRU_low_1757': 0.9982, '1534_survey': 0.9999, 'PMSURV': 0.5598, 'GBNCC': 0.9999, 'MMGPS-L': 0.9983, 'GPPS': 0.9999 },
-                "J1757-1854":  {'PALFA_one_v_older': 0.9710, 'PHSURV': 0.9716, 'HTRU_low_1757': 0.9255, '1534_survey': 0.9999, 'PMSURV': 0.5080, 'GBNCC': 0.9995, 'MMGPS-L': 0.9255, 'GPPS': 0.9647 },
-                "J1846-0513":  {'PALFA_one_v_older': 0.9999, 'PHSURV': 0.9999, 'HTRU_low_1757': 0.9999, '1534_survey': 0.9999, 'PMSURV': 0.7882, 'GBNCC': 0.9999, 'MMGPS-L': 0.9994, 'GPPS': 0.9999 },
-                "J1856-0039":  {'PALFA_one_v_older': 0.9953, 'PHSURV': 0.9956, 'HTRU_low_1757': 0.9813, '1534_survey': 0.9999, 'PMSURV': 0.3197, 'GBNCC': 0.9999, 'MMGPS-L': 0.7772, 'GPPS': 0.9910},
-                "J1906+0746":  {'PALFA_one_v_older': 0.9999, 'PHSURV': 0.9999, 'HTRU_low_1757': 0.9994, '1534_survey': 0.9999, 'PMSURV': 0.7337, 'GBNCC': 0.9999, 'MMGPS-L': 0.9995, 'GPPS': 0.9999 },
-                "J1913+1102":  {'PALFA_one_v_older': 0.9997, 'PHSURV': 0.9997, 'HTRU_low_1757': 0.9912, '1534_survey': 0.9999, 'PMSURV': 0.4649, 'GBNCC': 0.9999, 'MMGPS-L': 0.9913, 'GPPS': 0.9995 },
-                "J1946+2052":  {'PALFA_one_v_older': 0.9514, 'PHSURV': 0.9543, 'HTRU_low_1757': 0.6513, '1534_survey': 0.9999, 'PMSURV': 0.2368, 'GBNCC': 0.9995, 'MMGPS-L': 0.6514, 'GPPS': 0.9135 },
-            }
+                "J1208-5936":  {'PALFA': 0.9999, 'PHSURV': 0.9999, 'HTRU_low_1757': 0.9999, '1534_survey': 0.9999, 'PMSURV': 0.8603, 'GBNCC': 0.9999, 'MMGPS-L': 0.9995, 'GPPS': 0.9999},  # CHANGED: HTRU_low_1757 0.9998→0.9999; PMSURV 0.8509→0.8603; MMGPS-L 0.9999→0.9995  (file is J1208-5636!)
+                "J1756-2251":  {'PALFA': 0.9999, 'PHSURV': 0.9999, 'HTRU_low_1757': 0.9998, '1534_survey': 0.9999, 'PMSURV': 0.5597, 'GBNCC': 0.9999, 'MMGPS-L': 0.9947, 'GPPS': 0.9999},  # CHANGED: HTRU_low_1757 0.9982→0.9998; PMSURV 0.5598→0.5597; MMGPS-L 0.9983→0.9947
+                "J1757-1854":  {'PALFA': 0.9710, 'PHSURV': 0.9716, 'HTRU_low_1757': 0.9587, '1534_survey': 0.9999, 'PMSURV': 0.5080, 'GBNCC': 0.9995, 'MMGPS-L': 0.9098, 'GPPS': 0.9647},  # CHANGED: HTRU_low_1757 0.9255→0.9587; MMGPS-L 0.9255→0.9098
+                "J1846-0513":  {'PALFA': 0.9999, 'PHSURV': 0.9999, 'HTRU_low_1757': 0.9999, '1534_survey': 0.9999, 'PMSURV': 0.7882, 'GBNCC': 0.9999, 'MMGPS-L': 0.9994, 'GPPS': 0.9999},  # no changes
+                "J1856-0039":  {'PALFA': 0.9953, 'PHSURV': 0.9956, 'HTRU_low_1757': 0.9813, '1534_survey': 0.9999, 'PMSURV': 0.3197, 'GBNCC': 0.9999, 'MMGPS-L': 0.7772, 'GPPS': 0.9910},  # no changes
+                "J1906+0746":  {'PALFA': 0.9999, 'PHSURV': 0.9999, 'HTRU_low_1757': 0.9999, '1534_survey': 0.9999, 'PMSURV': 0.7337, 'GBNCC': 0.9999, 'MMGPS-L': 0.9987, 'GPPS': 0.9999},  # CHANGED: HTRU_low_1757 0.9994→0.9999; MMGPS-L 0.9995→0.9987
+                "J1913+1102":  {'PALFA': 0.9997, 'PHSURV': 0.9997, 'HTRU_low_1757': 0.9991, '1534_survey': 0.9999, 'PMSURV': 0.4648, 'GBNCC': 0.9999, 'MMGPS-L': 0.9745, 'GPPS': 0.9995},  # CHANGED: HTRU_low_1757 0.9912→0.9991; PMSURV 0.4649→0.4648; MMGPS-L 0.9913→0.9745
+                "J1946+2052":  {'PALFA': 0.9514, 'PHSURV': 0.9542, 'HTRU_low_1757': 0.8588, '1534_survey': 0.9999, 'PMSURV': 0.2368, 'GBNCC': 0.9994, 'MMGPS-L': 0.5635, 'GPPS': 0.9135},  # CHANGED: PHSURV 0.9543→0.9542; HTRU_low_1757 0.6513→0.8588; GBNCC 0.9995→0.9994; MMGPS-L 0.6514→0.5635
+                }
             
             
             

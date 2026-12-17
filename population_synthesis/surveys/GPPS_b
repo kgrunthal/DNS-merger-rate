@@ -1,5 +1,5 @@
 ################################################################################
-# model of FAST GPPS survey
+# model of FAST GPPS survey: inner disk, tapering wedge (status up to 2023-09-01)
 ################################################################################
   1.0  ! survey degradation factor
   16  ! antenna gain (K/Jy)
@@ -11,13 +11,13 @@
   0.24414  ! channel bandwidth (MHz)
   2    ! number of polarizations
   3.  ! full-width half maximum (arcmin)
-  0.   ! minimum RA (deg)
-  360. ! maximum RA (deg)
- -3.0  ! minimum DEC (deg)
+  291.0  ! minimum RA (deg)
+  333.0  ! maximum RA (deg)
+  18.5  ! minimum DEC (deg)
   54.3  ! maximum DEC (deg)
-  35.0  ! minimum Galactic longitude (deg)
-  45.0  ! maximum Galactic longitude (deg)
-  0.   ! minimum abs(Galactic latitude) (deg)
-  5.  ! maximum abs(Galactic latitude) (deg)
-  0.78  ! fractional survey coverage (0-1)
+  55.0  ! minimum Galactic longitude (deg)
+  100.0  ! maximum Galactic longitude (deg)
+  0.0  ! minimum abs(Galactic latitude) (deg)
+  2.5  ! maximum abs(Galactic latitude) (deg)
+  0.22  ! fractional survey coverage (0-1)
   10.  ! signal-to-noise ratio
