@@ -107,7 +107,8 @@ if not os.path.exists(resfolder):
 if not os.path.exists(resfolder + "/pop_result_{}/".format(pulsar_name)):
     os.makedirs(resfolder + "/pop_result_{}/".format(pulsar_name))
 
-detections = np.full((runs_of_pop, runs_per_pop), 0)
+#detections = np.full((runs_of_pop, runs_per_pop), 0)
+detections = np.zeros((runs_of_pop, runs_per_pop, len(surveys_det)))
 
 for xx, npop in enumerate(pops):
 
@@ -134,8 +135,11 @@ for xx, npop in enumerate(pops):
                 population = dosurvey_1906.loadModel(model_name)
                     
                 output = dosurvey_1906.run(population, pulsar_name, combine_spline, corr_func_MP, corr_func_IP, corr_norm, surveys_det, nostdout = True)
+                
+                for n, survey in enumerate(surveys_det):
+                    detections[ii][jj][n] = output[n][2].ndisc
                     
-                detections[ii][jj] = sum(output[n][2].ndisc for n in range(len(surveys_det)))
+                #detections[ii][jj] = sum(output[n][2].ndisc for n in range(len(surveys_det)))
     
     
     else:
@@ -154,8 +158,12 @@ for xx, npop in enumerate(pops):
                 population = dosurvey.loadModel(model_name)
             
                 output = dosurvey.run(population, pulsar_name, surveys_det, nostdout = True)
+                
+                for n, survey in enumerate(surveys_det):
+                    detections[ii][jj][n] = output[n][2].ndisc
             
-                detections[ii][jj] = sum(output[n][2].ndisc for n in range(len(surveys_det)))
+                #detections[ii][jj] = sum(output[n][2].ndisc for n in range(len(surveys_det)))
+                
             
     
     np.save(filepath, detections)
