@@ -95,13 +95,13 @@ lum_params = [-1.1, 0.9]       #Fiducial parameters
 
 
 #model_name = './{}_z330_noGPPS.model'.format(pulsar_name)
-model_name = './{}_z330_GPPSdet.model'.format(pulsar_name)
+model_name = './{}_z330_GPPSdet_surveydet.model'.format(pulsar_name)
 #model_name = './1856_z330_varlum.model'
 
 print "On {}".format(pulsar_name)
 
 #resfolder = "/scratch/kgrunthal/DNS-merger-rate/population_synthesis/popeval_GPPSdet/"
-resfolder = "/fpra/mkat/01/users/kgrunthal/Documents/DNS-merger-rate/population_synthesis/popeval_GPPSdet/"
+resfolder = "/fpra/mkat/01/users/kgrunthal/Documents/DNS-merger-rate/population_synthesis/popeval_GPPSdet_surveydet/"
 if not os.path.exists(resfolder):
     os.makedirs(resfolder)
 
