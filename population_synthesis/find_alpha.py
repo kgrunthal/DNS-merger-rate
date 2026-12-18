@@ -108,11 +108,12 @@ if not os.path.exists(resfolder):
 if not os.path.exists(resfolder + "/pop_result_{}/".format(pulsar_name)):
     os.makedirs(resfolder + "/pop_result_{}/".format(pulsar_name))
 
-#detections = np.full((runs_of_pop, runs_per_pop), 0)
+detectionsum = np.full((runs_of_pop, runs_per_pop), 0)
 detections = np.zeros((runs_of_pop, runs_per_pop, len(surveys_det)))
 
 for xx, npop in enumerate(pops):
 
+    filepath_res = resfolder + "/pop_result_{}/npop={:5d}_res.npy".format(pulsar_name, npop)  # check if the file already exists
     filepath = resfolder + "/pop_result_{}/npop={:5d}.npy".format(pulsar_name, npop)  # check if the file already exists
     # print "On population:{}".format(npop)
     if os.path.exists(filepath):
@@ -140,7 +141,7 @@ for xx, npop in enumerate(pops):
                 for n, survey in enumerate(surveys_det):
                     detections[ii][jj][n] = output[n][2].ndisc
                     
-                #detections[ii][jj] = sum(output[n][2].ndisc for n in range(len(surveys_det)))
+                detectionsum[ii][jj] = sum(output[n][2].ndisc for n in range(len(surveys_det)))
     
     
     else:
@@ -163,11 +164,12 @@ for xx, npop in enumerate(pops):
                 for n, survey in enumerate(surveys_det):
                     detections[ii][jj][n] = output[n][2].ndisc
             
-                #detections[ii][jj] = sum(output[n][2].ndisc for n in range(len(surveys_det)))
+                detectionsum[ii][jj] = sum(output[n][2].ndisc for n in range(len(surveys_det)))
                 
             
     
-    np.save(filepath, detections)
+    np.save(filepath_res, detections)
+    np.save(filepath, detectionsum)
     
 print "{} All Done!".format(pulsar_name)
 
