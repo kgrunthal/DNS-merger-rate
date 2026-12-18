@@ -6,10 +6,10 @@ Created on Thu Oct 22 17:16:09 2026
 """
 
 import sys
-sys.path.append("/u/kgrunthal/PsrPopPy2/lib/python") # ..
+#sys.path.append("/u/kgrunthal/PsrPopPy2/lib/python") # herc
+sys.path.append("/fpra/mkat/01/users/kgrunthal/Documents/PsrPopPy2/lib/python")
 import numpy as np, astropy, scipy
 import os
-import matplotlib.pyplot as pl
 from scipy.optimize import curve_fit
 from scipy.misc import factorial
 import scipy.interpolate as pol
@@ -100,7 +100,8 @@ model_name = './{}_z330_GPPSdet.model'.format(pulsar_name)
 
 print "On {}".format(pulsar_name)
 
-resfolder = "/scratch/kgrunthal/DNS-merger-rate/population_synthesis/popeval_GPPSdet/"
+#resfolder = "/scratch/kgrunthal/DNS-merger-rate/population_synthesis/popeval_GPPSdet/"
+resfolder = "/fpra/mkat/01/users/kgrunthal/Documents/DNS-merger-rate/population_synthesis/popeval_GPPSdet/"
 if not os.path.exists(resfolder):
     os.makedirs(resfolder)
 
