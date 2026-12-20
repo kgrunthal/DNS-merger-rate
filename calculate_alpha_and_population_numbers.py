@@ -41,7 +41,7 @@ runs_per_pop = 100
 n_bins = runs_of_pop + runs_per_pop      # total number of trials for the population
 xaxis = np.arange(0, 200, 1)
 
-result_dir = "./population_synthesis/popeval_noGPPS/"
+result_dir = "./population_synthesis/popeval_surveydet/"
 
 for pname in psr_names:
     folderpath = result_dir + "pop_result_{}".format(pname)
@@ -54,7 +54,7 @@ for pname in psr_names:
         print("ANALYSE {}".format(pname))
     
     
-    paths = sorted(glob.glob(folderpath + "/*npy"))
+    paths = sorted(glob.glob(folderpath + "/*0.npy"))
 
     # array holding the values for Ntot generated for each pulsar
     Ntot = np.arange(10, (len(paths) * 100 + 10), 100)

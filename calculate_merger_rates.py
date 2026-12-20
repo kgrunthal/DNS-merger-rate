@@ -152,7 +152,7 @@ pulsar_dict = {
 
 
 
-result_dir = "./population_synthesis/popeval_noGPPS/"
+result_dir = "./population_synthesis/popeval_surveydet/"
 alphares_dict = json.load(open(result_dir + "alpha_dict.json", "r"))
 
 
