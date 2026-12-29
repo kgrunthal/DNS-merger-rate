@@ -4,7 +4,7 @@
 # PMSURV	2100s
 # AODRIFT	50s	(B1534+12)
 # GBNCC		120s
-# HTRU-low	340s
+# HTRU-low	540s
 # (HTRU-mid	540s)
 # PHSURV	265s	
 # MMGPS-L	600s
@@ -20,7 +20,7 @@
 
 
 surveys=("PALFA" "PMSURV" "AODRIFT" "GBNCC" "HTRUlow" "PHSURV" "MMGPS-L" "GPPS")
-times=(268 2100 50 120 340 265 600 300)
+times=(268 2100 50 120 540 265 600 300)
 
 for i in "${!times[@]}"; do
     echo $t
